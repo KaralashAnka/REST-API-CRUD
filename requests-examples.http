@@ -1,0 +1,248 @@
+### ============================================
+### ПРОДУКТЫ (Products) - CRUD операции
+### ============================================
+
+### Получить список всех продуктов
+GET http://localhost:8000/api/v1/products/
+Content-Type: application/json
+
+###
+
+### Создать новый продукт
+POST http://localhost:8000/api/v1/products/
+Content-Type: application/json
+
+{
+  "title": "Помидоры",
+  "description": "Свежие красные томаты"
+}
+
+###
+
+### Создать второй продукт
+POST http://localhost:8000/api/v1/products/
+Content-Type: application/json
+
+{
+  "title": "Огурцы",
+  "description": "Свежие зеленые огурцы"
+}
+
+###
+
+### Создать третий продукт
+POST http://localhost:8000/api/v1/products/
+Content-Type: application/json
+
+{
+  "title": "Картофель",
+  "description": "Молодой картофель"
+}
+
+###
+
+### Получить конкретный продукт по ID
+GET http://localhost:8000/api/v1/products/1/
+Content-Type: application/json
+
+###
+
+### Полное обновление продукта (PUT)
+PUT http://localhost:8000/api/v1/products/1/
+Content-Type: application/json
+
+{
+  "title": "Помидоры черри",
+  "description": "Маленькие сладкие томаты"
+}
+
+###
+
+### Частичное обновление продукта (PATCH)
+PATCH http://localhost:8000/api/v1/products/1/
+Content-Type: application/json
+
+{
+  "description": "Обновленное описание"
+}
+
+###
+
+### Удалить продукт
+DELETE http://localhost:8000/api/v1/products/1/
+
+###
+
+### ============================================
+### ПОИСК ПРОДУКТОВ
+### ============================================
+
+### Поиск продуктов по названию
+GET http://localhost:8000/api/v1/products/?search=помид
+Content-Type: application/json
+
+###
+
+### Поиск продуктов по описанию
+GET http://localhost:8000/api/v1/products/?search=свежие
+Content-Type: application/json
+
+###
+
+### ============================================
+### СКЛАДЫ (Stocks) - CRUD операции
+### ============================================
+
+### Получить список всех складов
+GET http://localhost:8000/api/v1/stocks/
+Content-Type: application/json
+
+###
+
+### Создать склад с позициями продуктов
+POST http://localhost:8000/api/v1/stocks/
+Content-Type: application/json
+
+{
+  "address": "г. Москва, ул. Ленина, 10",
+  "positions": [
+    {
+      "product": 1,
+      "quantity": 100,
+      "price": "50.00"
+    },
+    {
+      "product": 2,
+      "quantity": 50,
+      "price": "75.00"
+    }
+  ]
+}
+
+###
+
+### Создать второй склад
+POST http://localhost:8000/api/v1/stocks/
+Content-Type: application/json
+
+{
+  "address": "г. Санкт-Петербург, Невский проспект, 25",
+  "positions": [
+    {
+      "product": 1,
+      "quantity": 200,
+      "price": "45.00"
+    },
+    {
+      "product": 3,
+      "quantity": 150,
+      "price": "30.00"
+    }
+  ]
+}
+
+###
+
+### Получить конкретный склад по ID
+GET http://localhost:8000/api/v1/stocks/1/
+Content-Type: application/json
+
+###
+
+### Полное обновление склада (PUT)
+PUT http://localhost:8000/api/v1/stocks/1/
+Content-Type: application/json
+
+{
+  "address": "г. Москва, ул. Ленина, 15",
+  "positions": [
+    {
+      "product": 1,
+      "quantity": 120,
+      "price": "52.00"
+    }
+  ]
+}
+
+###
+
+### Частичное обновление склада - изменение позиций (PATCH)
+PATCH http://localhost:8000/api/v1/stocks/1/
+Content-Type: application/json
+
+{
+  "positions": [
+    {
+      "product": 1,
+      "quantity": 150,
+      "price": "55.00"
+    }
+  ]
+}
+
+###
+
+### Частичное обновление склада - изменение адреса (PATCH)
+PATCH http://localhost:8000/api/v1/stocks/1/
+Content-Type: application/json
+
+{
+  "address": "г. Москва, ул. Пушкина, 20"
+}
+
+###
+
+### Удалить склад
+DELETE http://localhost:8000/api/v1/stocks/1/
+
+###
+
+### ============================================
+### ПОИСК И ФИЛЬТРАЦИЯ СКЛАДОВ
+### ============================================
+
+### Поиск складов по ID продукта (основное задание)
+GET http://localhost:8000/api/v1/stocks/?products=1
+Content-Type: application/json
+
+###
+
+### Поиск складов по названию продукта (дополнительное задание)
+GET http://localhost:8000/api/v1/stocks/?search=помид
+Content-Type: application/json
+
+###
+
+### Поиск складов по описанию продукта (дополнительное задание)
+GET http://localhost:8000/api/v1/stocks/?search=свежие
+Content-Type: application/json
+
+###
+
+### ============================================
+### ПАГИНАЦИЯ
+### ============================================
+
+### Пагинация продуктов - страница 1, по 5 элементов
+GET http://localhost:8000/api/v1/products/?page=1&page_size=5
+Content-Type: application/json
+
+###
+
+### Пагинация продуктов - страница 2
+GET http://localhost:8000/api/v1/products/?page=2&page_size=5
+Content-Type: application/json
+
+###
+
+### Пагинация складов
+GET http://localhost:8000/api/v1/stocks/?page=1&page_size=5
+Content-Type: application/json
+
+###
+
+### Комбинированный запрос: поиск + пагинация
+GET http://localhost:8000/api/v1/products/?search=помид&page=1&page_size=10
+Content-Type: application/json
+
+###
